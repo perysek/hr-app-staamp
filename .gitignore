@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Databases (contains real employee data - never commit)
+database.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Runtime/upload data
+uploads/
+pdfs/
+data/
+
+# Environment / secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Node (Tailwind)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

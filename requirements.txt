@@ -1,0 +1,17 @@
+# Web Framework
+Flask==3.0.0
+
+# Authentication & Security
+Flask-Login==0.6.3
+bcrypt==4.1.2
+
+# Database Migrations
+alembic==1.13.1
+psycopg2-binary==2.9.9  # PostgreSQL support (future migration)
+
+# Parsowanie i walidacja
+python-dateutil==2.9.0
+schwifty==2024.6.1
+
+# Utilities
+python-dotenv==1.0.1

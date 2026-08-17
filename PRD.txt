@@ -1,0 +1,31 @@
+###Cel###
+#Aplikacja dla HR do zarządzania danymi i zapisami pracowników Staamp Poland
+
+
+###Docelowy użytkownik###
+#Pracownik odpowiedzialny za HR w Staamp Poland
+#Pracownicy wyznaczeni do rejestracji wyników szkoleń wewnętrznych
+#Pracownicy przeprowadzający szkolenia wewnętrzne
+#(poziomy dostępu wg RBAC z zachowaniem przepisów RODO)
+
+
+###Wymagania funkcjonalne###
+#1 Wszystkie funkcjonalności z istniejącej aplikacji 'Kadry Staamp'
+## dodatkowo:
+#2 RBAC zgodny z przepisami RODO z podziałem na:
+#  -pełny dostęp do danych
+#  -dostęp do modułu szkoleń wewnętrznych
+#  -dostęp do rejestracji i aktualizacji tylko danych szkoleń przeprowadzonych przez zalogowanego użytkownika
+
+#3 dostęp do aplikacji poprzez przeglądarkę (np. Chrome) pod adresem: http://10.52.10.101:8091/
+
+#3 Audit trails
+#4 Obsługa błędów dostępu do bazy danych (odczyt i zapis) z rollback
+
+
+###Wymagania niefunkcjonalne###
+#1 Aplikacja typu Web Application (framework: Flask, Python, SQLite via SQLAlchemy, Alembic dla migracji, html/css/tailwing CSS/javascript dla Frontend)
+#2 Implementacja w produkcji przez konteneryzację via Docker, jako usłaga windows server przy użyciu gunicorn, ngix uruchomiona na wirtualnym udziale w serwerze lokalnym Staamp Poland
+#3 Baza danych typu SQLite z audit trails i automatycznym okresowym backupem, Backend z rollback do obsługi błędów dostępu przy zapisie. Definicja modelu danych wg istniejącego pliku database.db (ostatnia modyfikacja 23/01/2026)
+#4 Dostęp do aplikacji tylko w sieci lokalnej Staamp Poland
+#5 Zabezpieczenia: escapeHTML for XSS attack, RBAC, Plik bazy danych przechowywany na udziale wirtualnym z dostępem ograniczonym do administratora udziału i administratora sieci Staamp Poland

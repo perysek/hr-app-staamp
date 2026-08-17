@@ -1,0 +1,596 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+      @apply h-full;
+  }
+
+  body {
+      @apply h-full bg-gradient-to-br from-slate-50 to-slate-100 font-sans antialiased text-slate-800;
+  }
+
+  /* Global Transitions */
+  * {
+      transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 300ms;
+  }
+}
+
+@layer utilities {
+  /* Custom Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+      background: #f1f5f9;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+  }
+}
+
+@layer components {
+  /* Table row hover effect from guide */
+  .table-row-hover:hover {
+      background-color: #f8fafc;
+  }
+
+  /* ============================================
+     MICRO-INTERACTIONS & ANIMATIONS
+     Beyond the 300ms default for enhanced UX
+     ============================================ */
+
+  /* Skeleton Loading Animation - Shimmer Effect */
+  .skeleton {
+      background: linear-gradient(
+          90deg,
+          theme('colors.slate.200') 0%,
+          theme('colors.slate.100') 50%,
+          theme('colors.slate.200') 100%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+  }
+
+  /* Button Press Effect - Tactile Feedback */
+  .btn-press:active {
+      transform: scale(0.97);
+      transition: transform 100ms ease-out;
+  }
+
+  .btn-press:disabled {
+      transform: none;
+  }
+
+  /* Success Pulse Animation - After Save Actions */
+  .success-pulse {
+      animation: success-pulse 0.6s ease-out;
+  }
+
+  @keyframes success-pulse {
+      0%, 100% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+      }
+      50% {
+          box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+      }
+  }
+
+  /* Error Shake Animation - Validation Feedback */
+  .error-shake {
+      animation: error-shake 0.4s ease-out;
+  }
+
+  @keyframes error-shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+  }
+
+  /* Fade Up Animation - Page Content & Cards */
+  .animate-fade-up {
+      animation: fade-up 0.4s ease-out forwards;
+  }
+
+  @keyframes fade-up {
+      from {
+          opacity: 0;
+          transform: translateY(10px);
+      }
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  /* Fade In Animation - Simple Opacity Fade */
+  .animate-fade-in {
+      animation: fade-in 0.3s ease-out forwards;
+  }
+
+  @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+  }
+
+  /* Scale In Animation - Modals & Dropdowns */
+  .animate-scale-in {
+      animation: scale-in 0.2s ease-out forwards;
+  }
+
+  @keyframes scale-in {
+      from {
+          opacity: 0;
+          transform: scale(0.95);
+      }
+      to {
+          opacity: 1;
+          transform: scale(1);
+      }
+  }
+
+  /* Slide Down Animation - Expandable Sections */
+  .animate-slide-down {
+      animation: slide-down 0.3s ease-out forwards;
+  }
+
+  @keyframes slide-down {
+      from {
+          opacity: 0;
+          transform: translateY(-10px);
+          max-height: 0;
+      }
+      to {
+          opacity: 1;
+          transform: translateY(0);
+          max-height: 500px;
+      }
+  }
+
+  /* Staggered List Animation - Table Rows */
+  .stagger-item {
+      opacity: 0;
+      animation: fade-up 0.3s ease-out forwards;
+  }
+
+  .stagger-item:nth-child(1) { animation-delay: 0.02s; }
+  .stagger-item:nth-child(2) { animation-delay: 0.04s; }
+  .stagger-item:nth-child(3) { animation-delay: 0.06s; }
+  .stagger-item:nth-child(4) { animation-delay: 0.08s; }
+  .stagger-item:nth-child(5) { animation-delay: 0.10s; }
+  .stagger-item:nth-child(6) { animation-delay: 0.12s; }
+  .stagger-item:nth-child(7) { animation-delay: 0.14s; }
+  .stagger-item:nth-child(8) { animation-delay: 0.16s; }
+  .stagger-item:nth-child(9) { animation-delay: 0.18s; }
+  .stagger-item:nth-child(10) { animation-delay: 0.20s; }
+
+  /* Spin Animation - Loading Indicators */
+  .animate-spin-slow {
+      animation: spin 1.5s linear infinite;
+  }
+
+  @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+  }
+
+  /* Bounce Animation - Attention Grabber */
+  .animate-bounce-subtle {
+      animation: bounce-subtle 0.5s ease-out;
+  }
+
+  @keyframes bounce-subtle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+  }
+
+  /* Card Hover Lift Effect */
+  .hover-lift {
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  .hover-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Focus Ring Animation - Accessibility */
+  .focus-ring-animate:focus {
+      animation: focus-ring 0.2s ease-out forwards;
+  }
+
+  @keyframes focus-ring {
+      from {
+          box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+      }
+      to {
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+      }
+  }
+
+  /* Progress Bar Animation */
+  .progress-bar-animated {
+      background: linear-gradient(
+          90deg,
+          theme('colors.primary.500') 0%,
+          theme('colors.primary.400') 50%,
+          theme('colors.primary.500') 100%
+      );
+      background-size: 200% 100%;
+      animation: progress-shimmer 2s linear infinite;
+  }
+
+  @keyframes progress-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+  }
+
+  /* Tooltip Fade Animation */
+  .tooltip-animate {
+      animation: tooltip-in 0.15s ease-out forwards;
+  }
+
+  @keyframes tooltip-in {
+      from {
+          opacity: 0;
+          transform: translateY(4px);
+      }
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  /* Collapsible Search Row Animation */
+  .search-row-enter {
+      animation: search-row-enter 0.25s ease-out forwards;
+  }
+
+  .search-row-exit {
+      animation: search-row-exit 0.2s ease-out forwards;
+  }
+
+  @keyframes search-row-enter {
+      from {
+          opacity: 0;
+          transform: translateY(-8px);
+      }
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  @keyframes search-row-exit {
+      from {
+          opacity: 1;
+          transform: translateY(0);
+      }
+      to {
+          opacity: 0;
+          transform: translateY(-8px);
+      }
+  }
+
+  /* Number Counter Animation */
+  .counter-animate {
+      animation: counter-pop 0.3s ease-out;
+  }
+
+  @keyframes counter-pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+  }
+
+  /* Checkmark Animation - Success States */
+  .checkmark-animate {
+      animation: checkmark-draw 0.4s ease-out forwards;
+  }
+
+  @keyframes checkmark-draw {
+      0% {
+          stroke-dashoffset: 24;
+      }
+      100% {
+          stroke-dashoffset: 0;
+      }
+  }
+
+  /* ============================================
+     REFINED MINIMAL COMPONENTS
+     Card and button styles for refined design system
+     ============================================ */
+
+  /* Refined Card - Modern card container */
+  .refined-card {
+      @apply bg-white shadow-md p-6 border border-slate-200/50;
+  }
+
+  /* Refined Buttons - Primary action button */
+  .refined-btn-primary {
+      @apply px-5 py-2.5 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-medium shadow-sm hover:shadow-md hover:from-primary-700 hover:to-primary-600 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Refined Buttons - Secondary action button */
+  .refined-btn-secondary {
+      @apply px-5 py-2.5 bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 hover:shadow-sm active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Refined Buttons - Small size variant */
+  .refined-btn-sm {
+      @apply px-3 py-1.5 text-sm;
+  }
+
+  /* Refined Button - Active state for period selector */
+  .refined-btn-secondary.active {
+      @apply bg-primary-100 text-primary-700 border border-primary-200;
+  }
+
+  /* Refined Table - Modern table styling */
+  .refined-table {
+      @apply w-full border-collapse;
+  }
+
+  .refined-table thead {
+      @apply bg-slate-50 border-b-2 border-slate-200;
+  }
+
+  .refined-table th {
+      @apply px-6 py-3 text-xs font-semibold text-slate-600 uppercase tracking-wider;
+  }
+
+  .refined-table td {
+      @apply px-6 py-4 text-sm text-slate-900 border-b border-slate-100;
+  }
+
+  /* Default left alignment for first column only */
+  .refined-table th:first-child,
+  .refined-table td:first-child {
+      @apply text-left;
+  }
+
+  .refined-table tbody tr {
+      @apply hover:bg-slate-50 transition-colors duration-150;
+  }
+
+  .refined-table tbody tr:last-child td {
+      @apply border-b-0;
+  }
+
+  /* ============================================
+     MODAL DIALOG SYSTEM
+     Dynamic modals created by Modals.show()
+     ============================================ */
+
+  /* Modal Overlay - Full screen backdrop */
+  .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background-color: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      animation: modal-backdrop-in 0.2s ease-out forwards;
+  }
+
+  @keyframes modal-backdrop-in {
+      from {
+          opacity: 0;
+      }
+      to {
+          opacity: 1;
+      }
+  }
+
+  /* Modal Content Panel */
+  .modal-content {
+      position: relative;
+      width: 100%;
+      max-height: calc(100vh - 2rem);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border-radius: 1rem;
+      box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.25),
+          0 0 0 1px rgba(0, 0, 0, 0.05);
+      animation: modal-content-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes modal-content-in {
+      from {
+          opacity: 0;
+          transform: scale(0.95) translateY(-10px);
+      }
+      to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+      }
+  }
+
+  /* Modal Header */
+  .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      background: linear-gradient(to bottom, #fafbfc, #f8fafc);
+  }
+
+  .modal-header h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 0;
+  }
+
+  /* Modal Close Button */
+  .modal-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.15s ease;
+  }
+
+  .modal-close:hover {
+      background: #f1f5f9;
+      color: #475569;
+  }
+
+  .modal-close:active {
+      transform: scale(0.95);
+  }
+
+  /* Modal Body */
+  .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+  }
+
+  /* Modal Footer */
+  .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 0 0 1rem 1rem;
+  }
+
+  /* Modal Footer Buttons */
+  .modal-footer .btn-primary {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: white;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border: none;
+      border-radius: 0.625rem;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+      transition: all 0.15s ease;
+  }
+
+  .modal-footer .btn-primary:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      transform: translateY(-1px);
+  }
+
+  .modal-footer .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+  }
+
+  .modal-footer .btn-secondary {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #475569;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.625rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+  }
+
+  .modal-footer .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+  }
+
+  .modal-footer .btn-secondary:active {
+      transform: scale(0.98);
+  }
+
+  .modal-footer .btn-danger {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: white;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      border: none;
+      border-radius: 0.625rem;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(220, 38, 38, 0.3);
+      transition: all 0.15s ease;
+  }
+
+  .modal-footer .btn-danger:hover {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+      transform: translateY(-1px);
+  }
+
+  .modal-footer .btn-danger:active {
+      transform: translateY(0) scale(0.98);
+  }
+
+  .modal-footer .btn-success {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: white;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: none;
+      border-radius: 0.625rem;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(5, 150, 105, 0.3);
+      transition: all 0.15s ease;
+  }
+
+  .modal-footer .btn-success:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+      transform: translateY(-1px);
+  }
+
+  .modal-footer .btn-success:active {
+      transform: translateY(0) scale(0.98);
+  }
+
+  /* Modal Container - Holds all modals */
+  #modal-container {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+  }
+
+  #modal-container .modal-overlay {
+      pointer-events: auto;
+  }
+
+  /* Empty container should not block interactions */
+  #modal-container:empty {
+      display: none;
+  }
+}

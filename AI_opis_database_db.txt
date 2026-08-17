@@ -1,0 +1,34 @@
+Tables and their purpose:
+  1. workers - Employee data: id (TEXT, like '9001'), firstname, surname, job_id (FK to jobs), boss_id
+  (self-ref FK), gender, hire_date, fire_date
+  2. jobs - Job positions: id (TEXT, like 'DYREKTOR_ZAKŁADU'), description
+  3. skills - Skills catalog: id (TEXT like '0002'), description
+  4. birth_data - Employee birth info: worker_id FK, birth_date, birth_place
+
+  5. foreigner_data - Foreign employee documentation including document type, validity periods, and employment
+  basis
+  6. worker_nationality - Tracks each employee's nationality
+  7. medical_exams - Records medical examinations with validity dates and classification by type
+  8. bhp_trainings - Health and safety training records with expiration dates and training categories
+  9. trainings - Internal training catalog with descriptions, dates, and completion status
+
+  Now I'm mapping out the many-to-many relationships between workers, trainings, jobs, and skills. Training
+  participants links workers to specific training instances with start/finish dates and trainer assignments. I
+  need to connect trainings to the jobs they support and the skills they develop. For workers, I'm tracking
+  their skill proficiency ratings and any notes about their capabilities, while jobs define what skill levels
+  are required for each position.
+
+  The compliance layer is critical—medical exams and BHP trainings both have validity periods that need
+  expiration alerts. Foreigner documentation also requires tracking multiple validity dates. On the skills
+  side, there's a substantial catalog of 179 skills with a competency matrix showing which skills are needed
+  for each of the 552 job-skill combinations, and workers have individual skill ratings across nearly 2000
+  entries. The training system itself contains over 4600 trainings with thousands of participant records to
+  manage.
+
+  The core relationships are becoming clear: trainings map to specific jobs and skills, worker skill ratings
+  get updated through training completion, and the job competency matrix defines what skill levels are required
+   for each position. Now I need to structure the PRD around the main modules—starting with authentication,
+  then worker management with all the HR compliance tracking, skills and competencies, and the training system.
+   Now I'm planning the structure for the updated PRD—I need to remove the placeholder markers, integrate the
+  actual database schema with all 15 tables and their relationships, and revise the functional requirements to
+  match what the system actually supports based on the data model.
